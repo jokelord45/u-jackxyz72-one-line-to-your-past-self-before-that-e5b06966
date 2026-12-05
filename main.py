@@ -29,6 +29,13 @@ def main() -> int:
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(line)
+    # Read back and confirm the file holds exactly the validated line:
+    # a partial write must fail loudly instead of submitting a bad entry.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != line:
+        print("entry.txt does not match the validated line", file=sys.stderr)
+        return 1
     print(f"wrote {len(line)} chars to {OUTPUT_PATH}")
     return 0
 
